@@ -13,10 +13,10 @@ Five pages from Draft 131 are in `assets/reference-build/`. **Open them to see h
 For everything else, the standard is Draft 18: `assets/approved-look/` for the look, `engine/week/content.example.js` for the content.
 
 ## Tried and rejected
-- One long Monday. It became short drops.
+- One long Monday. It became short parts.
 - An automatic demo the learner had to wait through; a pointing hand and flow arrows over a demo.
 - A roadmap with stops to tap, an ordering quiz on the steps, a sorting game for the problem statement.
-- A takeaway card at the end of every drop.
+- A takeaway card at the end of every part.
 - Splitting one concept into step tabs (Tap / Ask / Store / Answer).
 - Opening a link for the learner: they didn't notice they had been given one. Show the link.
 - A reward with no next step: "where is the code?"

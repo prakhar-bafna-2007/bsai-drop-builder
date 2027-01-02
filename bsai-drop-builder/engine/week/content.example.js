@@ -75,7 +75,7 @@ W.fri2={title:'Make videos that are truly yours',goal:'Why copying gets videos r
 W.fri_learned={kind:'learned',title:'What did you learn today?',screens:[{t:'learned',idea:'Good shots and an original idea make a video stand out.',points:['Wide shot, close-up, slow motion, warm light','Say the shot in your prompt','Invent your own character'],when:'Come back tomorrow',hook:'Make your own AI film and post it.'}]};
 
 // ================= WEEKEND: the class project, level by level =================
-const STUCK={t:'I’m stuck',tag:'Let’s fix it',h:'Rewatch the video and pause at each step',p:'Still stuck? Book a 1:1 session and get a mentor’s help.<br><b>(Mentor link goes here)</b>',btn:'Try again'};
+const STUCK={t:'I’m stuck',tag:'Let’s fix it',h:'Rewatch the video and pause at each step',p:'',btn:'Try again'};
 const NOVID={t:'Flow won’t make videos now',tag:'Try later',h:'Out of credits, or free video is paused',p:'You get 50 free credits a day. Free video can pause from 7:30 to 10:30 PM. Try again when it’s back.',exit:1};
 W.weekend_dots={kind:'drop',day:0,label:'Weekend',title:'How is an AI film made?',goal:'Everyone starts the project knowing how an AI film is made, and what they’ll build.',screens:[
  {t:'hero',say:'A film with no camera and no actors. See how it’s made, then make your own.',reply:'Show me'},
@@ -129,10 +129,12 @@ W.sun4={title:'Homework: Make a longer AI film',goal:'Use the skill on a longer 
  {t:'copy',q:'Start with the story',where:'Copy this prompt for ChatGPT',text:'Write a 60-second AI film with two characters about a small moment that changes someone’s day. Give it a start, a problem and an ending. Split it into 10 parts of 6 to 8 seconds. For each part: the picture, who speaks, and their line in 10 words or fewer. Describe both characters so they look the same in every picture.',cta:'I have my story'},
  {t:'flip',open:1,q:'Stuck? Tap for a hint',cards:[{f:'Two characters',b:'Make one picture with both. Use it every time.'},{f:'Dialogue',b:'Put the line in quotes: She says, “You came!”'},{f:'Music',b:'Meta’s Sound Collection has free music.'},{f:'Credits ran out',b:'Free credits refill daily.'}],cta:'Start my film'},
  {t:'input',q:'Paste your film link',p:'Upload it to YouTube, tap Share, then Copy link. Then see how we made ours.',ph:'youtu.be/abc123',btn:'Submit',later:['I’m still making it']},
- {t:'locked',laterH:'Take your time',laterP:'Come back and paste your link when your film is ready. Then you’ll see how we made ours.',help:'Need help, or want to see others’ films?',q:'See how we made ours',label:'How we made our AI film',lock:'Submit your film to unlock this'}]};
-W.sun_learned={kind:'learned',title:'What did you learn today?',screens:[{t:'learned',idea:'You went from an idea to a film on YouTube.',points:['Join short videos to make a longer one','A thumbnail needs few, big words','Check who your video is for before you post'],when:'Come back next week',hook:'(Next week’s theme goes here)',end:'Done for the week ✓',bye:'See you next week'}]};
+ {t:'locked',laterH:'Take your time',laterP:'Come back and paste your link when your film is ready. Then you’ll see how we made ours.',q:'See how we made ours',label:'How we made our AI film',lock:'Submit your film to unlock this'}]};
+W.sun_learned={kind:'learned',title:'What did you learn today?',screens:[{t:'learned',idea:'You went from an idea to a film on YouTube.',points:['Join short videos to make a longer one','A thumbnail needs few, big words','Check who your video is for before you post']}]};
 
-// ================= WHICH DROPS BELONG TO WHICH DAY (order matters: tabs, progress bar, "2 of 2") =================
+// ================= THE PARTS OF EACH DAY'S DROP (order matters: tabs, progress bar, "2 of 2") =================
 const DAYS={mon:['Monday','mon1 mon2'],tue:['Tuesday','tue1 tue2'],wed:['Wednesday','wed1 wed2'],thu:['Thursday','thu1 thu2'],fri:['Friday','fri1 fri2'],
  sat:['Saturday','sat1 sat2 sat3 sat4'],sun:['Sunday','sun1 sun2 sun3 sun4']};
+// The engine spreads the five checkpoints by itself. To move one by hand, put cp:2, cp:3 or cp:4 on the screen it should sit on:
+// W.mon2.screens[1].cp=2;            // a quiz question: W.mon2.screens[2].cards[0].cp=3;
 module.exports={W,DAYS};

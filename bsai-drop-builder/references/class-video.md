@@ -22,17 +22,19 @@ Tools: `scripts/class_video/`. Style library: `references/reels-study.md` (30 sa
 | The finished result, playing with its own sound | Anything the class didn't show: leave it out, don't invent it |
 | | The recording's dock, taskbar and participant strip |
 
+**Test every step for real where possible**, in the real tool or in a local copy, before its video is made. Prompts, settings and buttons change after a class. If a screen has to be drawn because it can't be recorded, make it match the real one and write it down. **With every draft, list which screens were drawn and which steps weren't tested**, by day and level, even if the list is "none".
+
 **Private details.** Before cutting, look for account numbers, page IDs, emails and client names on screen. Blur them, or ask. Leave the rest of the screen as it is.
 
 ## 3. The look (don't redesign it)
 **Project videos: the full desktop screen, 1440×1024, address bar included.** Learners do the project on a computer, and a phone-shaped crop hid where to go ("why is that screen so squeezed?"). One thin strip below holds the mascot and the caption together. The camera starts on the whole screen and pushes in gently only when a click is small; an orange circle marks each click. A "Step 2 of 7" marker shows during the opening, in every part. Concept videos stay 4:5, 1080×1350.
 
-**About 30 seconds a video.** A longer level becomes two or three parts, each on its own screen (sat1a, sat1b), split where one job ends.
+**Length, for every video.** Try to keep each video within 30 seconds, but never at the cost of the learning content, a clear and intuitive flow, or how easily the learner can grasp it. Don't split a video just because it runs 5 to 10 seconds over. A level with separate jobs can have two or three videos, each on its own screen (sat1a, sat1b), split where one job ends and never to fit the time. The checklist flags videos over 40 seconds, and the person decides.
 
 ## 4. Writing the narration
-- **The first seconds set the context, in every level's first video** (later parts show the step marker and the page heading says what is being done): what they are making, which step this is, why this step comes now. "Step four of your YouTube film. You have your characters and your script. Now let's bring them to life."
+- **The first seconds set the context, in every level's first video** (later videos show the step marker and the page heading says what is being done): what they are making, which step this is, why this step comes now. "Step four of your YouTube film. You have your characters and your script. Now let's bring them to life."
   Never open with the example ("You'll create this monkey"): it makes no sense to someone who just arrived. Show the finished result while saying it.
-- **The first time a site is used, show how to open it**: the address bar, with the link on the next screen of the drop.
+- **The first time a site is used, show how to open it**: the address bar, with the link on the next screen.
 - **A new screen gets introduced before it is used.** Show all of it, say what it is, point to the exact box they will use, and only then go to another app for the text. (The first Level 4 jumped from "New project" to copying the script, and the person asked "where do I paste it?")
 - **Show every move between apps**: the tab being clicked, the copy, the way back, the same box again.
 - One action per line, 6–14 words, words anyone knows. Name the button as it is written on screen.
@@ -65,7 +67,7 @@ Give each cut 0.1–0.2 s of room before the first word. Files drift by a few hu
 **Look before sending:** three or four stills per line, not one. Check that the picture matches the words, circles sit on the right button, nothing is cut off, and no page is blank or loading (the script holds the last real picture and prints a warning). Then run `hear.py` on the finished file.
 
 ## 7. Concept videos for the weekend opener
-At most **two**, about 30 seconds each: **how the thing is made** (the week's concepts, in order) and **your project this weekend** (what they'll build on Saturday and Sunday). A third on hooks made it too long and was cut.
+At most **two**: **how the thing is made** (the week's concepts, in order) and **your project this weekend** (what they'll build on Saturday and Sunday). A third on hooks made it too long and was cut.
 
 Style taken from the saved reels (petroca.seo above all; our mascot, colours and pictures, never theirs):
 - one main picture stays in the middle and is built up piece by piece;
@@ -82,8 +84,8 @@ python3 scripts/class_video/concept_video.py story.html 1 voice.wav out.mp4
 ```
 Colour one word at a time with `*word*`; the marks can't span two words.
 
-## 7b. Concept videos for weekday drops
-The main way weekdays teach. One idea per video, usually 30 seconds or less, 4:5, same style as section 7. A longer concept becomes two or three videos.
+## 7b. Concept videos for weekdays
+The main way weekdays teach. One idea per video, 4:5, same style as section 7, length as in section 3. Two ideas are two videos; one idea is never cut in two to fit the time. The page text and the question after it teach the same idea.
 - **Which ideas**: something that is easier to see than to read, and that the class explained. Draft 17 had: what you can create, four ways to earn, reference pictures, hook and watch time, four camera shots, original work.
 - **Shape**: say the question or the idea, explain it, then show it on one everyday example, and end on one line to remember ("Goal first. Style second."). Never open on the example business: a video that did was "very complex".
 - **Terms and numbers**: what it is, one simple sum, then why a business looks at it.
@@ -99,4 +101,4 @@ python3 ../scripts/class_video/concept_video.py story.html 1 w1.wav out1.mp4
 Every movement hangs on the line times in `t<n>.json`. When Grady's voice arrives, write its times there, swap the wav and render again. Until then render with `NOVOICE=1`, and tell the person that the videos have no voice yet and what is needed (credits, one click on Save).
 
 ## 8. Into the drops, and to the person
-Compress into the week folder: concept videos 720 px wide (`-vf scale=720:-2 -crf 22`), project videos 1280 px wide (`-vf scale=1280:-2 -crf 25`), all in the same draft. Save full-quality copies to a named folder on the person's computer ("Class video cuts") under readable names, and say which file to watch first. You can't judge how a voice sounds: say so.
+Compress into the week folder: concept videos 720 px wide (`-vf scale=720:-2 -crf 22`), project videos 1280 px wide (`-vf scale=1280:-2 -crf 25`), all in the same draft. Save full-quality copies to a named folder on the person's computer ("Class video cuts") under readable names, and say which file to watch first. Don't change a finished video because the page text changed: ask (SKILL.md, Who decides what). You can't judge how a voice sounds: say so.

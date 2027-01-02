@@ -1,6 +1,6 @@
 """Static checks on a built week. Usage: python3 lint_week.py <folder> <draft number> [--ban "word,word"]
 --ban: words the person asked to remove this week (e.g. "clip,shot"). Must print "lint clean". LMS rules: lms_check.py."""
-import sys,re,pathlib,collections,html
+import sys,re,pathlib,collections,html,urllib.parse
 D=pathlib.Path(sys.argv[1]);N=sys.argv[2];ban=[w.strip() for w in sys.argv[sys.argv.index('--ban')+1].split(',')] if '--ban' in sys.argv else []
 bad=[];files={f.name for f in D.iterdir()}
 idx=(D/'index.html').read_text();tabs=re.findall(r'data-f="([^"]+)"',idx)
@@ -12,7 +12,7 @@ for f in files:
 for d in set(re.findall(r'Draft (\d+)',idx)):
     if d!=N: bad.append(f'index.html: says Draft {d}')
 DAYS='monday|tuesday|wednesday|thursday|friday|saturday|sunday'
-plain=lambda h:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<(style|svg)\b.*?</\1>',' ',h,flags=re.S)))).strip()
+plain=lambda h:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<(style|svg)\b.*?</\1\s*>',' ',h,flags=re.S)))).strip()
 asked=collections.defaultdict(list);opens=[]
 for f in sorted(D.glob('*.html')):
     if f.name=='index.html': continue
@@ -37,16 +37,22 @@ for f in sorted(D.glob('*.html')):
         if re.match('paste',plain(x),re.I): say(f'copy label "{plain(x)}" looks like a box to fill; say "Copy this prompt"')
     for x in re.findall(r'<label\b[^>]*class="btn[^"]*"[^>]*>(.*?)</label',s,re.S):
         if re.match('i.ve (clicked|pasted|copied|typed|opened)',plain(x),re.I): say(f'button "{plain(x)}": say "Done"')
+    for m in sorted({x.lower() for x in re.findall(r'mentor link|community link|book a 1:1|still stuck\?|next week.s theme',txt,re.I)}): say(f'"{m}" was removed from every week on Dec 29, 2026; take it out')
+    for x in re.findall(r'<ol\s+class="todo"\s*>(.*?)</ol',s,re.S):  # short steps stay a sentence (copy-and-design-rules.md, Copy)
+        if len(plain(x))<75: say(f'numbered list for short steps: "{plain(x)[:60]}"; write them as one sentence')
+    for h in re.findall(r'<a\b[^>]*?\shref="([^"]*)"',s):  # a practice file must be beside the page
+        h=urllib.parse.unquote(html.unescape(h))
+        if h and not re.match(r'[a-z][a-z0-9+.-]*:|//|#',h,re.I) and not (D/h).is_file(): say(f'practice file {h} is missing')
     if 'type="file"' in s: say('asks for an upload; the LMS has none (ask for a link instead)')
     if (m:=re.search(r"miss(ed)? (a |any |some )?(day|class|drop|it)\b|catch(es)? (you )?up|fallen behind|didn.t (watch|attend)",txt,re.I)): say(f'hints that the learner missed something: "{m.group(0)}"')
-    # a day file holds several drops: split it at each mascot screen and pair the pieces with the titles in the header
+    # a day file holds several parts or levels: split it at each mascot screen and pair the pieces with the titles in the header
     heads=[plain(x) for x in re.findall(r'<span\s+class="part part-\d+"\s*>(.*?)</span',s.split('<h1')[1].split('</h1>')[0],re.S)] or [title]
     cuts=[k for k,x in enumerate(st) if re.search(r'^[^>]*class="[^"]*\bhero\b',x)] if len(heads)>1 else [0]
-    if len(heads)>1 and len(cuts)!=len([h for h in heads if h!='What did you learn today?']): say(f'{len(cuts)} drops open with the mascot but the header names {len(heads)-1}; every drop must open with a hero screen')
+    if len(heads)>1 and len(cuts)!=len([h for h in heads if h!='What did you learn today?']): say(f'{len(cuts)} parts open with the mascot but the header names {len(heads)-1}; every part and level must open with a hero screen')
     for title,a,b in zip(heads,cuts,cuts[1:]+[len(st)]):
         g=st[a:b];vids=[k for k,x in enumerate(g) if ('<video' in x and '<details' not in x) or 'class="soon"' in x or ('<video' in x and '<h2' in x and 'class="prompt' not in x)]
         if title=='Put your week together': say('opener title sounds as if the whole week was needed; name the goal instead')
-        if f.name[:3] in('sat','wee') and not re.match('Level|Homework|What did you',title):  # the weekend opener
+        if f.name[:3] in('sat','sun','wee') and not re.match('Level|Homework|What did you',title):  # a weekend opener (Sunday has its own when it is a second project)
             if any('<fieldset' in x for x in g): say('the weekend opener has a question; it only teaches')
             if len(vids)>2: say(f'{len(vids)} videos; two is the limit')
         if title.startswith('Level'):

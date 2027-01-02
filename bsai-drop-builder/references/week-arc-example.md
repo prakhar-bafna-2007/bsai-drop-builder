@@ -1,8 +1,8 @@
 # How the websites week was grouped (Draft 131)
 
-One way to group the 8 coverage items from SKILL.md. **Not day roles to repeat.** It had more drops and questions than are allowed now, put tool setup on Friday (now inside the weekend levels), and used the old weekend shape (now weekend.md). The current example is the Social Media week in SKILL.md.
+One way to group the 8 coverage items from SKILL.md. **Not day roles to repeat.** It had more parts and questions than are allowed now, put tool setup on Friday (now inside the weekend levels), and used the old weekend shape (now weekend.md). The current example is the Social Media week in SKILL.md.
 
-| Day | Big idea | Drops |
+| Day | Big idea | Parts |
 |---|---|---|
 | Mon | Websites sell because they fix real business problems | How a website fixes a business problem · Why a business would pay you · How much to charge |
 | Tue | Every website has a frontend and a backend | The building blocks (video) · Which part does this job · Why you can't get dal for ₹1 |

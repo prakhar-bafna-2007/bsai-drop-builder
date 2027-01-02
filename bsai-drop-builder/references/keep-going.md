@@ -1,6 +1,6 @@
 # Keep going: optional lessons
 
-**Off. Don't plan, write or mention these unless the person asks.** When they do, write each one as an ordinary drop in the week engine, under the same LMS, word and question rules.
+**Off. Don't plan, write or mention these unless the person asks.** When they do, write each one as an ordinary part in the week engine, under the same LMS, word and question rules.
 
 ## What a lesson must be
 - One genuinely useful thing, practical and not too deep (HTTPS and safe logins yes, packet-level no).

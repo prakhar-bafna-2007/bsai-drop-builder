@@ -6,12 +6,12 @@ Draft 131 is one answer to one brief ("build and sell websites with AI"). A new 
 Two different things, don't mix them up:
 - **Curriculum relevance**: the weekdays cover the 8 items in SKILL.md ("What weekdays must teach"), so the learner reaches the weekend already knowing the why, the possibilities, the terms, the process and AI's role. That's how you choose *what* to teach.
 - **Topic independence**: each day answers its own question. The days must not follow the production steps.
-- **Drop independence**: no drop needs anything from an earlier day to make sense or to finish. That's how you *build* it.
+- **Independent days**: no drop needs anything from an earlier day to make sense or to finish. That's how you *build* it.
 A day teaches its concept on the week's example from scratch: it introduces the example in one line, does the whole exercise inside the day, and ends on its own summary page. The weekend hands the learner everything it needs ready-made (the prompt, the features), so someone who skipped Monday–Friday can still build. Learners join late, miss days and open drops out of order; sequential drops lose them.
 
 ## 1. Start from the 8 coverage items; work backwards only for the terms and steps
-- The week ends with the learner having **made a real thing** (the weekend project) and being able to **use it for money or work** (the homework). Every weekday drop exists because it covers one of the 8 items.
-- Work backwards from the project to choose *which terms and process steps* to teach (items 6–8). Never use it to cut the avenues, the why, clients, their own job or what people are making (items 1–5): the build doesn't technically need them, but they are why a learner builds at all.
+- The week ends with the learner having **made a real thing** (the weekend project) and being able to **use it for money or work** (the homework). Every weekday part exists because it covers one of the 8 items.
+- Work backwards from the project to choose *which terms and process steps* to teach (items 6–8). Never use it to cut the avenues, the why, their own job or what people are making (items 1, 2, 4 and 5; item 3, clients and selling, is optional and agreed in the plan): the build doesn't technically need them, but they are why a learner builds at all.
 - **What went wrong once:** for the content creation week, working backwards from "make a video" produced topic → script → character → video → publish across Monday to Friday. Every drop was tidy and passed QA, but the week was a production line: nobody learned what content could open up for them, and joining on Thursday meant landing on step 4.
 - Reference map: website that catches orders (project) needs one clear prompt (taught Wed) and an idea of frontend vs backend (taught Tue), and is worth doing because businesses pay for it (Mon). Yet Saturday hands over the finished prompt itself, and Wednesday builds its own prompt from scratch: neither needs the other.
 
@@ -27,8 +27,8 @@ A day teaches its concept on the week's example from scratch: it introduces the 
 | Sun eve | Homework: real client or own work | Moves the skill from the app into their life |
 This is one grouping that worked for one theme. For a new theme, start from the 8 items and group them freely; say in one line what each day is about.
 
-## 3. One idea per drop, one action per screen
-- A drop teaches one thing the learner can state afterwards in one line (that line becomes a point on the day summary page).
+## 3. One idea per part, one action per screen
+- A part teaches one thing the learner can state afterwards in one line (that line becomes a point on the day summary page).
 - A screen asks for one action. Text on a screen only sets up that action (≤ 40 words). If you need to explain more, the explanation is the action: tap the parts, fix the broken thing, compare two versions, change the price and see what happens.
 - Phases (meet the problem → learn → test) each get their own screen with the mascot and one reply, so the learner always knows where they are.
 
@@ -45,7 +45,7 @@ This is one grouping that worked for one theme. For a new theme, start from the 
 | set something up | follow-along video inside the weekend level, rewatch first, then human help | weekend.md |
 | build | video → one ready prompt → check your result, with fixes | weekend.md |
 | a concept that is pure explanation | a voiced explainer video, or `frames` of real visuals with one line each | class-video.md |
-**First choice for any concept since Draft 17: a video of about 30 seconds, then a few questions** (class-video.md, section 7b).
+**First choice for any concept since Draft 17: a short video (length: class-video.md, section 3), then a few questions on the same idea** (class-video.md, section 7b).
 Never: a silent animation acting the concept out, a wall of text, a decorative picture, a game with nothing to learn.
 
 ## 5. The example business

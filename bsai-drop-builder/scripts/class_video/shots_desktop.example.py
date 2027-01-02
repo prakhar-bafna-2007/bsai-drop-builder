@@ -1,4 +1,4 @@
-"""Real shots from the Viral Ads week, Level 1, first part. Copy the pattern, not the content. One entry in LV = one video part."""
+"""Real shots from the Viral Ads week, Level 1, first part. Copy the pattern, not the content. one entry in LV = one video."""
 A='source parts/L1a.mp4'                # a short piece cut from the recording
 CROP=(1470,956,956)                     # the whole recorded screen
 FULL=(0,16,1470)                        # x, y, width: the whole screen without the Mac menu bar
